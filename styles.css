@@ -565,6 +565,6 @@ body.modal-open{overflow:hidden}
 .m-new{display:none}
 @media (max-width:760px){
   .mosaic .m-item:nth-child(1){order:10}
-  .m-new{display:grid;grid-column:span 2;order:-1}
-  .m-new .m-ph{aspect-ratio:16/10.5;border-radius:999px 999px var(--r) var(--r)}
+  .mosaic .m-item.m-new{display:grid;grid-column:span 2;order:-1}
+  .mosaic .m-item.m-new .m-ph{aspect-ratio:16/10.5;border-radius:999px 999px var(--r) var(--r)}
 }
