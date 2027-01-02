@@ -537,3 +537,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .js [data-reveal]{opacity:1;transform:none;transition:none}
   .btn,.p-card,.m-ph img,.step,.about-visual img{transition:none}
 }
+
+/* Both messengers in CTA groups */
+.btn-vk{background:#2f7ce5;color:#fff;box-shadow:0 16px 32px -18px rgba(47,124,229,.65)}
+.btn-vk:hover{background:#1f66c7;transform:translateY(-2px);box-shadow:0 22px 38px -18px rgba(31,102,199,.7)}
+.btn-pair{display:flex;flex-wrap:wrap;gap:10px}
+.bento-a .btn-pair{margin-top:auto}
+.bento-a .btn-pair .btn,.faq-side .btn-pair .btn{margin-top:0}
+.faq-side .btn-pair{margin-top:24px}
+.gallery-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.p-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.p-actions a{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;font:800 11px/1 var(--sans);letter-spacing:.02em;text-decoration:none;transition:background .2s,color .2s}
+.p-actions .act-max{background:var(--coral);color:#FFF7EA}
+.p-actions .act-max:hover{background:var(--coral-2)}
+.p-actions .act-vk{background:#2f7ce5;color:#fff}
+.p-actions .act-vk:hover{background:#1f66c7}
+.vc-social{display:flex;flex-wrap:wrap;gap:8px 16px}
+.fab-ctas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.fab-ctas .fab-cta{margin-top:0}
+.fab-cta.vk{background:#2f7ce5}
+.fab-cta.vk:hover{background:#1f66c7}
