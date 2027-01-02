@@ -13,7 +13,7 @@
     var f = doc.getElementById('fab');
     if (!f) return;
     if (typeof y !== 'number') y = window.pageYOffset || root.scrollTop || 0;
-    var show = y > (window.innerHeight || 600) * 0.55 || f.classList.contains('open');
+    var show = y > (window.innerHeight || 600) * 0.55;
     f.classList.toggle('show', show);
   }
 
@@ -130,7 +130,7 @@
       function done(ok) {
         if (copyBtn._timer) clearTimeout(copyBtn._timer);
         copyBtn.textContent = ok ? 'Скопировано ✓' : 'Выделите текст вручную';
-        showToast(ok ? 'Текст скопирован — вставьте его в чат VK' : 'Не удалось скопировать — выделите текст сообщения');
+        showToast(ok ? 'Текст скопирован — вставьте его в чат MAX или VK' : 'Не удалось скопировать — выделите текст сообщения');
         copyBtn._timer = setTimeout(function () { copyBtn.textContent = 'Скопировать текст'; }, 2400);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -141,28 +141,33 @@
     });
   }
 
-  var fab = doc.getElementById('fab');
-  var fabBtn = doc.getElementById('fabBtn');
-  var fabClose = doc.getElementById('fabClose');
-  var fabPanel = doc.getElementById('fabPanel');
-  function setFab(open) {
-    if (!fab) return;
-    fab.classList.toggle('open', open);
-    if (fabBtn) fabBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    syncFab();
+  var modal = doc.getElementById('contactModal');
+  var lastFocus = null;
+  function setModal(open) {
+    if (!modal) return;
+    modal.classList.toggle('open', open);
+    modal.setAttribute('aria-hidden', open ? 'false' : 'true');
+    doc.body.classList.toggle('modal-open', open);
+    if (open) {
+      lastFocus = doc.activeElement;
+      var first = modal.querySelector('.cm-option');
+      if (first) first.focus();
+    } else if (lastFocus && lastFocus.focus) {
+      lastFocus.focus();
+    }
   }
-  if (fab && fabBtn) {
-    fabBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setFab(!fab.classList.contains('open'));
-    });
-    if (fabClose) fabClose.addEventListener('click', function () { setFab(false); fabBtn.focus(); });
-    if (fabPanel) fabPanel.addEventListener('click', function (e) { e.stopPropagation(); });
-    doc.addEventListener('click', function () { if (fab.classList.contains('open')) setFab(false); });
-  }
+  doc.addEventListener('click', function (e) {
+    var opener = e.target.closest('[data-contact-open]');
+    if (opener) {
+      e.preventDefault();
+      setModal(true);
+      return;
+    }
+    if (modal && e.target.closest('[data-contact-close]')) setModal(false);
+  });
   doc.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (fab && fab.classList.contains('open')) { setFab(false); if (fabBtn) fabBtn.focus(); }
+    if (modal && modal.classList.contains('open')) { setModal(false); return; }
     if (head && head.classList.contains('menu-open')) { setMenu(false); if (burger) burger.focus(); }
   });
 })();
