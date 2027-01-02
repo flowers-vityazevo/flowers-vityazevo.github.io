@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://flowers-vityazevo.github.io/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://flowers-vityazevo.github.io/img/wide.jpg</image:loc>
+      <image:title>Цветочный дом — цветы и букеты в Витязево и Цибанобалке</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://flowers-vityazevo.github.io/img/hero-client-bouquet.jpg</image:loc>
+      <image:title>Букет кремовых и персиковых роз</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://flowers-vityazevo.github.io/img/b7.jpg</image:loc>
+      <image:title>Белый букет с розовыми гвоздиками и розами</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://flowers-vityazevo.github.io/img/b1.jpg</image:loc>
+      <image:title>Розовая нежность — букет роз, гвоздик и хризантем</image:title>
+    </image:image>
+  </url>
+</urlset>
